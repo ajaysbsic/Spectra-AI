@@ -1,0 +1,20 @@
+[
+  {
+    "id": "risk-intel",
+    "title": "Continuous AI risk monitoring",
+    "outcome": "Reduce model drift incidents and regulatory escalations in real time.",
+    "metrics": ["65% lower incident response", "24/7 policy monitoring", "Regulatory-ready logs"]
+  },
+  {
+    "id": "agent-ops",
+    "title": "Agentic workflow oversight",
+    "outcome": "Maintain safe autonomy across multi-agent deployments with human checkpoints.",
+    "metrics": ["Step-level approvals", "Adaptive guardrails", "Runtime audit trails"]
+  },
+  {
+    "id": "video",
+    "title": "Video intelligence governance",
+    "outcome": "Secure surveillance and analytics with bias and privacy controls.",
+    "metrics": ["Privacy-safe analytics", "Bias audits", "Threat heatmaps"]
+  }
+]
