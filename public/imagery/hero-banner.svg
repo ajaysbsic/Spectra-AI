@@ -1,0 +1,21 @@
+<svg width="1600" height="900" viewBox="0 0 1600 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1600" height="900" fill="#07090D"/>
+  <circle cx="240" cy="180" r="220" fill="url(#neon)" fill-opacity="0.6"/>
+  <circle cx="1380" cy="160" r="260" fill="url(#violet)" fill-opacity="0.5"/>
+  <circle cx="1180" cy="760" r="300" fill="url(#ion)" fill-opacity="0.45"/>
+  <path d="M80 460C420 380 720 360 1060 420C1340 470 1500 520 1560 560" stroke="rgba(255,255,255,0.08)" stroke-width="2"/>
+  <defs>
+    <radialGradient id="neon" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(240 180) rotate(90) scale(220)">
+      <stop stop-color="#63E4FF"/>
+      <stop offset="1" stop-color="#63E4FF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="violet" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1380 160) rotate(90) scale(260)">
+      <stop stop-color="#8B5BFF"/>
+      <stop offset="1" stop-color="#8B5BFF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ion" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1180 760) rotate(90) scale(300)">
+      <stop stop-color="#2B4BFF"/>
+      <stop offset="1" stop-color="#2B4BFF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+</svg>

@@ -1,0 +1,26 @@
+[
+  {
+    "id": "finance",
+    "title": "Finance-grade AI risk controls",
+    "sector": "Finance",
+    "summary": "Model risk management, fraud prevention, and AI governance across regulated banking workflows."
+  },
+  {
+    "id": "energy",
+    "title": "Energy operations intelligence",
+    "sector": "Energy",
+    "summary": "Secure predictive maintenance, anomaly detection, and compliance reporting for critical assets."
+  },
+  {
+    "id": "manufacturing",
+    "title": "Manufacturing safety assurance",
+    "sector": "Manufacturing",
+    "summary": "End-to-end monitoring for vision AI, robotics, and supply chain automation."
+  },
+  {
+    "id": "government",
+    "title": "Government AI governance",
+    "sector": "Government",
+    "summary": "Sovereign data governance, policy compliance, and AI auditing for public sector programs."
+  }
+]
