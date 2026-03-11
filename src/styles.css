@@ -1,0 +1,181 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+	color-scheme: dark;
+	--ink: #07090d;
+	--carbon: #0d1017;
+	--slate: #121621;
+	--mist: #a2acc3;
+	--neon: #63e4ff;
+	--pulse: #8b5bff;
+	--ion: #2b4bff;
+	--surface-glass: rgba(14, 20, 31, 0.7);
+	--surface-glass-strong: rgba(11, 17, 26, 0.88);
+	--border-soft: rgba(120, 142, 179, 0.2);
+	--glow: 0 0 30px rgba(99, 228, 255, 0.25);
+}
+
+* {
+	box-sizing: border-box;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+	min-height: 100%;
+	background: var(--ink);
+	color: #e8edff;
+	font-family: 'IBM Plex Sans', 'Space Grotesk', 'Segoe UI', sans-serif;
+}
+
+body {
+	overflow-x: hidden;
+}
+
+a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.ambient-bg {
+	position: fixed;
+	inset: 0;
+	z-index: -1;
+	background:
+		radial-gradient(circle at 10% 20%, rgba(99, 228, 255, 0.12), transparent 45%),
+		radial-gradient(circle at 80% 10%, rgba(139, 91, 255, 0.18), transparent 40%),
+		radial-gradient(circle at 50% 80%, rgba(43, 75, 255, 0.18), transparent 50%),
+		linear-gradient(180deg, #06070c 0%, #0a0f1a 45%, #07090d 100%);
+}
+
+.hero-banner {
+	position: absolute;
+	inset: -30% -20% auto auto;
+	width: 120%;
+	height: 120%;
+	background-image: url('/imagery/hero-banner.svg');
+	background-size: cover;
+	background-repeat: no-repeat;
+	opacity: 0.7;
+	pointer-events: none;
+}
+
+.grid-overlay {
+	position: absolute;
+	inset: 0;
+	background-image: url('/imagery/mesh-grid.svg');
+	background-size: cover;
+	opacity: 0.2;
+	pointer-events: none;
+}
+
+.glass-panel {
+	background: var(--surface-glass);
+	border: 1px solid var(--border-soft);
+	backdrop-filter: blur(18px);
+	box-shadow: var(--glow);
+}
+
+.glass-strong {
+	background: var(--surface-glass-strong);
+	border: 1px solid rgba(141, 160, 192, 0.28);
+	backdrop-filter: blur(26px);
+}
+
+.tab-panel {
+	animation: panelIn 0.6s ease forwards;
+}
+
+@keyframes panelIn {
+	from {
+		opacity: 0;
+		transform: translateY(12px) scale(0.96);
+		filter: blur(4px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0) scale(1);
+		filter: blur(0);
+	}
+}
+
+.reveal {
+	opacity: 0;
+	transform: translateY(40px);
+	transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.is-visible {
+	opacity: 1;
+	transform: translateY(0);
+}
+
+.glow-line {
+	background: linear-gradient(90deg, transparent, rgba(99, 228, 255, 0.7), transparent);
+	height: 1px;
+}
+
+@keyframes floatPulse {
+	0%,
+	100% {
+		transform: translateY(0);
+	}
+	50% {
+		transform: translateY(-10px);
+	}
+}
+
+.float-pulse {
+	animation: floatPulse 6s ease-in-out infinite;
+}
+
+@layer components {
+	.section-shell {
+		@apply relative overflow-hidden px-6 py-20 md:px-16 lg:px-24;
+	}
+
+	.section-title {
+		@apply font-display text-3xl md:text-4xl lg:text-5xl font-semibold tracking-tight;
+	}
+
+	.section-subtitle {
+		@apply text-mist text-base md:text-lg leading-relaxed;
+	}
+
+	.primary-btn {
+		@apply inline-flex items-center gap-2 rounded-full border border-transparent bg-gradient-to-r from-neon to-pulse px-6 py-3 text-sm font-semibold text-ink shadow-glow transition-all duration-300 hover:scale-105 hover:shadow-[0_0_40px_rgba(99,228,255,0.5)] active:scale-95;
+	}
+
+	.ghost-btn {
+		@apply inline-flex items-center gap-2 rounded-full border border-white/20 px-6 py-3 text-sm font-semibold text-white/80 transition-all duration-300 hover:border-white/60 hover:bg-white/5 hover:text-white active:scale-95;
+	}
+}
+
+/* Subtle pulse animation for signal panel */
+.signal-panel {
+	animation: subtlePulse 4s ease-in-out infinite;
+}
+
+@keyframes subtlePulse {
+	0%, 100% {
+		box-shadow: 0 0 20px rgba(99, 228, 255, 0.2);
+	}
+	50% {
+		box-shadow: 0 0 30px rgba(99, 228, 255, 0.35);
+	}
+}
+
+/* Card hover glow effect */
+.glass-panel:hover,
+.kpi-card:hover,
+.pillar-card:hover {
+	transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Smooth perspective for 3D effects */
+.section-shell {
+	perspective: 1000px;
+}

@@ -1,0 +1,23 @@
+[
+  {
+    "id": "rmf-brief",
+    "title": "AI-RMF readiness snapshot",
+    "category": "Governance",
+    "summary": "Enterprise AI risk posture across model lifecycle stages and regulatory requirements.",
+    "confidence": 94
+  },
+  {
+    "id": "agent-risk",
+    "title": "Agentic workflow exposure report",
+    "category": "Threats",
+    "summary": "Identifies high-risk autonomous actions and recommends guardrail adjustments.",
+    "confidence": 92
+  },
+  {
+    "id": "compliance-score",
+    "title": "Compliance alignment brief",
+    "category": "Compliance",
+    "summary": "Maps AI operational controls to Singapore and ASEAN governance standards.",
+    "confidence": 96
+  }
+]
