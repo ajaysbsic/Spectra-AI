@@ -1,0 +1,203 @@
+name: CI Smoke Gates
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  docs-governance:
+    name: Docs Governance Gate
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate required docs and README links
+        run: |
+          required_docs=(
+            "docs/recreated-implementation-plan.md"
+            "docs/operations-runbook.md"
+            "docs/ci-environment-strategy.md"
+          )
+
+          for doc in "${required_docs[@]}"; do
+            if [ ! -f "$doc" ]; then
+              echo "Missing required doc: $doc"
+              exit 1
+            fi
+          done
+
+          grep -q "docs/recreated-implementation-plan.md" README.md || { echo "README missing plan link"; exit 1; }
+          grep -q "docs/operations-runbook.md" README.md || { echo "README missing operations runbook link"; exit 1; }
+          grep -q "docs/ci-environment-strategy.md" README.md || { echo "README missing CI strategy link"; exit 1; }
+
+      - name: Write docs governance summary
+        if: always()
+        run: |
+          {
+            echo "### Docs Governance Summary"
+            echo "- Required docs presence check executed"
+            echo "- Root README link integrity check executed"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  frontend-build:
+    name: Frontend Build Gates
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend-public
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend-public/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build public app
+        run: npm run build:public
+
+      - name: Build admin app
+        run: npm run build:admin
+
+  backend-build:
+    name: Backend Build Gate
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend-api/Spectra.Cms.Api
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Restore
+        run: dotnet restore
+
+      - name: Build
+        run: dotnet build --configuration Release --no-restore
+
+  api-health-smoke:
+    name: API Health Smoke Gate
+    runs-on: ubuntu-latest
+    needs: backend-build
+    env:
+      CI_SMOKE_LOCAL_USERNAME: ${{ secrets.CI_SMOKE_LOCAL_USERNAME }}
+      CI_SMOKE_LOCAL_PASSWORD: ${{ secrets.CI_SMOKE_LOCAL_PASSWORD }}
+    defaults:
+      run:
+        working-directory: backend-api/Spectra.Cms.Api
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Start API
+        run: |
+          dotnet run --urls http://127.0.0.1:5005 > api.log 2>&1 &
+          echo $! > api.pid
+
+      - name: Wait for health endpoint
+        run: |
+          for i in {1..30}; do
+            if curl -fsS http://127.0.0.1:5005/api/health > /dev/null; then
+              echo "API health check passed"
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "API health check failed"
+          cat api.log
+          exit 1
+
+      - name: Auth and diagnostics smoke check
+        run: |
+          local_username="${CI_SMOKE_LOCAL_USERNAME:-admin}"
+          local_password="${CI_SMOKE_LOCAL_PASSWORD:-Admin@123}"
+
+          auth_response=$(curl -fsS -X POST "http://127.0.0.1:5005/api/auth/token" \
+            -H "Content-Type: application/json" \
+            -d "{\"username\":\"${local_username}\",\"password\":\"${local_password}\"}")
+
+          token=$(python -c "import json,sys; print(json.loads(sys.argv[1])['data']['accessToken'])" "$auth_response")
+
+          diagnostics_response=$(curl -fsS -X GET "http://127.0.0.1:5005/api/diagnostics/ping" \
+            -H "Authorization: Bearer ${token}")
+
+          python -c "import json,sys; d=json.loads(sys.argv[1]); assert d.get('data',{}).get('status')=='ok'; assert d.get('data',{}).get('correlationId'); assert d.get('data',{}).get('user'); print('Diagnostics smoke passed')" "$diagnostics_response"
+
+      - name: Write API smoke summary
+        if: always()
+        run: |
+          {
+            echo "### API Smoke Summary"
+            echo "- Health gate executed: \\`GET /api/health\\`"
+            echo "- Diagnostics gate executed: \\`POST /api/auth/token\\` + \\`GET /api/diagnostics/ping\\`"
+            echo "- Local smoke auth source: \\`CI_SMOKE_LOCAL_*\\` secrets with safe fallback"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload API smoke log on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: api-smoke-log-${{ github.run_id }}
+          path: backend-api/Spectra.Cms.Api/api.log
+          if-no-files-found: ignore
+          retention-days: 7
+
+      - name: Stop API
+        if: always()
+        run: |
+          if [ -f api.pid ]; then
+            kill $(cat api.pid) || true
+          fi
+
+  staging-diagnostics-smoke:
+    name: Staging Diagnostics Smoke Gate
+    runs-on: ubuntu-latest
+    if: ${{ secrets.CI_SMOKE_STAGING_API_BASE_URL != '' && secrets.CI_SMOKE_STAGING_USERNAME != '' && secrets.CI_SMOKE_STAGING_PASSWORD != '' }}
+    env:
+      STAGING_API_BASE_URL: ${{ secrets.CI_SMOKE_STAGING_API_BASE_URL }}
+      STAGING_USERNAME: ${{ secrets.CI_SMOKE_STAGING_USERNAME }}
+      STAGING_PASSWORD: ${{ secrets.CI_SMOKE_STAGING_PASSWORD }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Staging auth and diagnostics check
+        run: |
+          auth_response=$(curl -fsS -X POST "${STAGING_API_BASE_URL}/auth/token" \
+            -H "Content-Type: application/json" \
+            -d "{\"username\":\"${STAGING_USERNAME}\",\"password\":\"${STAGING_PASSWORD}\"}")
+
+          token=$(python -c "import json,sys; print(json.loads(sys.argv[1])['data']['accessToken'])" "$auth_response")
+
+          diagnostics_response=$(curl -fsS -X GET "${STAGING_API_BASE_URL}/diagnostics/ping" \
+            -H "Authorization: Bearer ${token}")
+
+          python -c "import json,sys; d=json.loads(sys.argv[1]); assert d.get('data',{}).get('status')=='ok'; assert d.get('data',{}).get('correlationId'); assert d.get('data',{}).get('user'); print('Staging diagnostics smoke passed')" "$diagnostics_response"
+
+      - name: Write staging smoke summary
+        if: always()
+        run: |
+          {
+            echo "### Staging Diagnostics Summary"
+            echo "- Target API base: ${STAGING_API_BASE_URL}"
+            echo "- Diagnostics contract check executed"
+          } >> "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,56 @@
+﻿[
+    {
+        "Entity":  "Category",
+        "Create":  "PASS",
+        "Read":  "PASS",
+        "Update":  "PASS",
+        "Delete":  "PASS",
+        "Overall":  "PASS",
+        "Notes":  "id=cat-c2ad55c8"
+    },
+    {
+        "Entity":  "Product",
+        "Create":  "PASS",
+        "Read":  "PASS",
+        "Update":  "PASS",
+        "Delete":  "PASS",
+        "Overall":  "PASS",
+        "Notes":  "id=prod-e0657fd5"
+    },
+    {
+        "Entity":  "ProductSection",
+        "Create":  "PASS",
+        "Read":  "PASS",
+        "Update":  "PASS",
+        "Delete":  "PASS",
+        "Overall":  "PASS",
+        "Notes":  "id=sec-65c1ff72"
+    },
+    {
+        "Entity":  "MediaAsset",
+        "Create":  "PASS",
+        "Read":  "PASS",
+        "Update":  "PASS",
+        "Delete":  "PASS",
+        "Overall":  "PASS",
+        "Notes":  "id=med-41de4c6e"
+    },
+    {
+        "Entity":  "Demo",
+        "Create":  "PASS",
+        "Read":  "PASS",
+        "Update":  "PASS",
+        "Delete":  "PASS",
+        "Overall":  "PASS",
+        "Notes":  "id=demo-163b241e"
+    },
+    {
+        "Entity":  "Translation",
+        "Create":  "PASS",
+        "Read":  "PASS",
+        "Update":  "PASS",
+        "Delete":  "PASS",
+        "Overall":  "PASS",
+        "Notes":  "id=tr-859236db"
+    }
+]

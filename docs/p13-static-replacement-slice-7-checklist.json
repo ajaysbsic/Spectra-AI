@@ -1,0 +1,35 @@
+{
+  "phase": "P13",
+  "scope": "Static narrative block replacement on /insights using CMS-targeted composition",
+  "dateUtc": "2026-02-26T09:34:05Z",
+  "checks": [
+    {
+      "id": "P13-SR7-01",
+      "name": "Insights report cards read CMS-targeted sections first",
+      "status": "pass",
+      "evidence": "insights.page.ts maps enabled CMS sections into report card entries"
+    },
+    {
+      "id": "P13-SR7-02",
+      "name": "Fallback to existing static report dataset remains intact",
+      "status": "pass",
+      "evidence": "buildInsightsReports returns payload.reports when CMS sections are empty"
+    },
+    {
+      "id": "P13-SR7-03",
+      "name": "Filter UX and CMS pilot renderer remain active",
+      "status": "pass",
+      "evidence": "category filters and SectionRendererComponent pilot behavior preserved"
+    },
+    {
+      "id": "P13-SR7-04",
+      "name": "Public production build succeeds after replacement",
+      "status": "pass",
+      "evidence": "npm run build:public completed successfully on 2026-02-26"
+    }
+  ],
+  "summary": {
+    "pass": 4,
+    "fail": 0
+  }
+}

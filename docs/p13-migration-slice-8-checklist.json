@@ -1,0 +1,35 @@
+{
+  "phase": "P13",
+  "scope": "Public home page targeted CMS pilot zone (eighth slice)",
+  "dateUtc": "2026-02-26T08:04:57Z",
+  "checks": [
+    {
+      "id": "P13-8-01",
+      "name": "Home page includes targeted CMS pilot zone",
+      "status": "pass",
+      "evidence": "src/app/pages/home.page.ts renders SectionRendererComponent with CMS data"
+    },
+    {
+      "id": "P13-8-02",
+      "name": "Existing hero, KPI, signal, and pillar UX remain active",
+      "status": "pass",
+      "evidence": "home page original hero/sequencing and pillar sections remain in template"
+    },
+    {
+      "id": "P13-8-03",
+      "name": "Graceful fallback when CMS API unavailable",
+      "status": "pass",
+      "evidence": "home page shows fallback notice while preserving existing experiences"
+    },
+    {
+      "id": "P13-8-04",
+      "name": "Public build remains green after home pilot",
+      "status": "pass",
+      "evidence": "npm run build:public completed successfully"
+    }
+  ],
+  "summary": {
+    "pass": 4,
+    "fail": 0
+  }
+}

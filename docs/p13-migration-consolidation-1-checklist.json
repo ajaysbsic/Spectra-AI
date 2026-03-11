@@ -1,0 +1,35 @@
+{
+  "phase": "P13",
+  "scope": "Public route CMS targeting consolidation (shared route-to-product resolver)",
+  "dateUtc": "2026-02-26T08:19:10Z",
+  "checks": [
+    {
+      "id": "P13-C1-01",
+      "name": "Shared route-to-product targeting service added",
+      "status": "pass",
+      "evidence": "frontend-public/src/app/services/cms-composition.service.ts"
+    },
+    {
+      "id": "P13-C1-02",
+      "name": "Duplicated per-page featured product slug/selection logic removed",
+      "status": "pass",
+      "evidence": "All 10 migrated public pages now call resolveRouteComposition(routeKey, payload)"
+    },
+    {
+      "id": "P13-C1-03",
+      "name": "Existing route UX and fallback messaging preserved",
+      "status": "pass",
+      "evidence": "Page templates and fallback text remain unchanged while composition wiring moved to shared resolver"
+    },
+    {
+      "id": "P13-C1-04",
+      "name": "Public build valid after consolidation",
+      "status": "pass",
+      "evidence": "npm run build:public succeeded on 2026-02-26"
+    }
+  ],
+  "summary": {
+    "pass": 4,
+    "fail": 0
+  }
+}

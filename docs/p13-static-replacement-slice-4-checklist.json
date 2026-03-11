@@ -1,0 +1,35 @@
+{
+  "phase": "P13",
+  "scope": "Static narrative block replacement on /use-cases using CMS-targeted composition",
+  "dateUtc": "2026-02-26T08:27:00Z",
+  "checks": [
+    {
+      "id": "P13-SR4-01",
+      "name": "Use-case card narratives read CMS-targeted sections first",
+      "status": "pass",
+      "evidence": "usecases.page.ts maps enabled CMS sections into use-case cards"
+    },
+    {
+      "id": "P13-SR4-02",
+      "name": "Fallback to existing static use-case dataset remains intact",
+      "status": "pass",
+      "evidence": "buildUseCaseCards returns payload.usecases when CMS sections are empty"
+    },
+    {
+      "id": "P13-SR4-03",
+      "name": "CMS pilot renderer and route UX remain active",
+      "status": "pass",
+      "evidence": "existing SectionRendererComponent pilot and layout behavior preserved"
+    },
+    {
+      "id": "P13-SR4-04",
+      "name": "Public production build succeeds after replacement",
+      "status": "pass",
+      "evidence": "npm run build:public completed successfully on 2026-02-26"
+    }
+  ],
+  "summary": {
+    "pass": 4,
+    "fail": 0
+  }
+}

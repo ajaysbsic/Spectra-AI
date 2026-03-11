@@ -1,0 +1,39 @@
+<div class="shell">
+  <header class="topbar">
+    <div class="brand-block">
+      <p class="brand-eyebrow">Spectra</p>
+      <h1>Admin CMS</h1>
+    </div>
+    <nav class="nav-links">
+      <a routerLink="/">Dashboard</a>
+      <a routerLink="/categories">Categories</a>
+      <a routerLink="/products">Products</a>
+      <a routerLink="/sections">Sections</a>
+      <a routerLink="/media">Media</a>
+      <a routerLink="/demos">Demos</a>
+      <a routerLink="/translations">Translations</a>
+    </nav>
+    <div class="status-group">
+      <span class="status">English only · Localization ready</span>
+      <span class="status" [class.online]="apiStatus() === 'online'" [class.offline]="apiStatus() === 'offline'">
+        API {{ apiStatus() === 'unknown' ? 'Checking' : apiStatus() === 'online' ? 'Online' : 'Offline' }}
+      </span>
+      @if (latestApiError(); as apiError) {
+        <span class="status error" title="{{ apiError.message }}">
+          Last API error {{ apiError.code || apiError.status }} · Corr {{ apiError.correlationId || 'n/a' }}
+        </span>
+      }
+    </div>
+  </header>
+
+  <main class="content">
+    @if (toast(); as currentToast) {
+      <section class="toast" [class.error]="currentToast.type === 'error'" [class.success]="currentToast.type === 'success'">
+        <span>{{ currentToast.message }}</span>
+        <button type="button" (click)="closeToast()">Dismiss</button>
+      </section>
+    }
+
+    <router-outlet></router-outlet>
+  </main>
+</div>

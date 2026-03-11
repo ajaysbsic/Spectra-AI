@@ -1,0 +1,35 @@
+{
+  "phase": "P13",
+  "scope": "Static narrative block replacement on /about using CMS-targeted composition",
+  "dateUtc": "2026-02-26T09:38:15Z",
+  "checks": [
+    {
+      "id": "P13-SR8-01",
+      "name": "About stats block reads CMS-targeted sections first",
+      "status": "pass",
+      "evidence": "about.page.ts maps enabled CMS sections into statsView"
+    },
+    {
+      "id": "P13-SR8-02",
+      "name": "Fallback to existing static stats remains intact",
+      "status": "pass",
+      "evidence": "defaultStats are used when CMS sections are empty or invalid"
+    },
+    {
+      "id": "P13-SR8-03",
+      "name": "Leadership cards and CMS pilot renderer remain active",
+      "status": "pass",
+      "evidence": "leaders block and SectionRendererComponent pilot behavior preserved"
+    },
+    {
+      "id": "P13-SR8-04",
+      "name": "Public production build succeeds after replacement",
+      "status": "pass",
+      "evidence": "npm run build:public completed successfully on 2026-02-26"
+    }
+  ],
+  "summary": {
+    "pass": 4,
+    "fail": 0
+  }
+}

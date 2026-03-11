@@ -1,0 +1,53 @@
+﻿{
+    "generatedAt":  "2026-02-26T09:35:19.3828915+03:00",
+    "phase":  "P5-P6",
+    "checks":  [
+                   {
+                       "check":  "auth_token_issue",
+                       "passed":  true,
+                       "status":  200,
+                       "code":  "",
+                       "message":  "Token issued"
+                   },
+                   {
+                       "check":  "guardrail_duplicate_category_slug",
+                       "passed":  true,
+                       "status":  400,
+                       "code":  "guardrail_failed",
+                       "message":  "Category slug \u0027ai-governance\u0027 already exists."
+                   },
+                   {
+                       "check":  "guardrail_missing_category_reference",
+                       "passed":  true,
+                       "status":  400,
+                       "code":  "guardrail_failed",
+                       "message":  "Category \u0027cat-missing\u0027 does not exist."
+                   },
+                   {
+                       "check":  "guardrail_publish_requires_existing_content",
+                       "passed":  true,
+                       "status":  400,
+                       "code":  "guardrail_failed",
+                       "message":  "Product cannot be created directly as published. Create as draft first."
+                   },
+                   {
+                       "check":  "guardrail_delete_category_with_products",
+                       "passed":  true,
+                       "status":  400,
+                       "code":  "guardrail_failed",
+                       "message":  "Category \u0027cat-governance\u0027 cannot be deleted because products still reference it."
+                   },
+                   {
+                       "check":  "media_upload_success",
+                       "passed":  true,
+                       "status":  201,
+                       "code":  "",
+                       "message":  "Created media id: med-30d8339d"
+                   }
+               ],
+    "summary":  {
+                    "total":  6,
+                    "passed":  6,
+                    "failed":  0
+                }
+}

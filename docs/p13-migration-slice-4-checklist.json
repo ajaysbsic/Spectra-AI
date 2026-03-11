@@ -1,0 +1,35 @@
+{
+  "phase": "P13",
+  "scope": "Public use-cases page fourth CMS-driven composition slice",
+  "dateUtc": "2026-02-26T07:51:07Z",
+  "checks": [
+    {
+      "id": "P13-4-01",
+      "name": "Public use-cases page includes CMS pilot section",
+      "status": "pass",
+      "evidence": "src/app/pages/usecases.page.ts renders SectionRendererComponent with CMS data"
+    },
+    {
+      "id": "P13-4-02",
+      "name": "Existing static use-case cards remain active",
+      "status": "pass",
+      "evidence": "use case cards from /data/usecases.json still render"
+    },
+    {
+      "id": "P13-4-03",
+      "name": "Graceful fallback when CMS API unavailable",
+      "status": "pass",
+      "evidence": "use-cases page shows fallback notice while preserving existing content"
+    },
+    {
+      "id": "P13-4-04",
+      "name": "Public build remains green after fourth slice",
+      "status": "pass",
+      "evidence": "npm run build:public completed successfully"
+    }
+  ],
+  "summary": {
+    "pass": 4,
+    "fail": 0
+  }
+}

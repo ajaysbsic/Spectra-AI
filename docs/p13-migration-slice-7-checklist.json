@@ -1,0 +1,35 @@
+{
+  "phase": "P13",
+  "scope": "Public insights page seventh CMS-driven composition slice",
+  "dateUtc": "2026-02-26T08:00:31Z",
+  "checks": [
+    {
+      "id": "P13-7-01",
+      "name": "Public insights page includes CMS pilot section",
+      "status": "pass",
+      "evidence": "src/app/pages/insights.page.ts renders SectionRendererComponent with CMS data"
+    },
+    {
+      "id": "P13-7-02",
+      "name": "Existing insight filters and report cards remain active",
+      "status": "pass",
+      "evidence": "category filter buttons and JSON report cards remain in page"
+    },
+    {
+      "id": "P13-7-03",
+      "name": "Graceful fallback when CMS API unavailable",
+      "status": "pass",
+      "evidence": "insights page shows fallback notice while preserving existing insight cards"
+    },
+    {
+      "id": "P13-7-04",
+      "name": "Public build remains green after seventh slice",
+      "status": "pass",
+      "evidence": "npm run build:public completed successfully"
+    }
+  ],
+  "summary": {
+    "pass": 4,
+    "fail": 0
+  }
+}
